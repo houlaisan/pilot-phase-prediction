@@ -1,0 +1,1 @@
+JTAG I/O error in post-TX auxiliary buffer read. Missing HOST_GUARD_FINAL readout. Mailbox stage=6 guard=4, RX serial IQ & firmware checks available, TX fallback confirmed. Also burst flag in slot 2. Do not count as a pass.

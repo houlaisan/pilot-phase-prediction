@@ -1,0 +1,38 @@
+BOOT: MicroBlaze 50 MHz / BRAM / ADI driver plus LVDS RX test
+SPI_PASS: IDs 0a 0a 0a patterns=f
+INIT_START: 40 MHz ref, TDD RX, 3.5 GHz LO, 30.72 MSPS, TX attenuation 89.75 dB
+ad9361_init : AD936x Rev 2 successfully initialized
+STATUS: BB=81 RX_PLL=02 TX_PLL=00 ENSM=18 CAL=00 ID=0a
+READBACK: RX_RATE=30720000 RX_BW=18000000 RX_LO=3500000002 TX_ATTEN=89750
+RX_CORE: version=000a0162 capture=52584331
+EYE clk=00 .....ooooooooooo
+EYE clk=01 ......oooooooooo
+EYE clk=02 .......ooooooooo
+EYE clk=03 ........oooooooo
+EYE clk=04 .........ooooooo
+EYE clk=05 ..........oooooo
+EYE clk=06 ...........ooooo
+EYE clk=07 ............oooo
+EYE clk=08 .............ooo
+EYE clk=09 ..............oo
+EYE clk=10 ...............o
+EYE clk=11 ................
+EYE clk=12 ................
+EYE clk=13 ................
+EYE clk=14 ................
+EYE clk=15 ................
+EYE_SELECTED=2b MARGIN=2 PASS_POINTS=66
+RX_LINK_PASS: PN 5x100ms, negative control=1, captures=2048/2048/2048 BIST=0
+QUAL signed=16 invalid=2 random=4096 checksum=77b8067a cycles=69
+RX_BW_TEST=6000000
+FDD TXPLL=2 OBS=0
+TONE_ON Fs/16 plan=0 mask=12 LO=3499039998
+SLOT 0 tx1=55000 tx2=89750
+SLOT 1 tx1=65000 tx2=89750
+SLOT 2 tx1=75000 tx2=89750
+SLOT 3 tx1=75000 tx2=89750
+SLOT 4 tx1=65000 tx2=89750
+SLOT 5 tx1=55000 tx2=89750
+TONE_END
+CLEANUP: rc=0 spi_calls=2510 spi_errors=0; hardware reset then high-Z
+FINISHED: stage=6 guard=4

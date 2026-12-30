@@ -1,0 +1,24 @@
+RXBOOT
+EMIO=53437919
+ID=0a
+ID=0a
+ID=0a
+INIT=0 calls=1499 BB=81 RX=02 CAL=00 STATE=18 ID=0a
+FS=30720000 BW=18000000 LO=3500000002 ATT=89750 DELAY=04
+DELAY=95 GAIN=50 BIST=00
+RX_OK
+frame status b'~'
+frame status b'~'
+READ 0 65 at 5.801 full-span 1.72
+frame status b'~'
+READ 1 55 at 12.8 full-span 0.04
+frame status b'~'
+READ 2 75 at 19.8 full-span 0.36
+frame status b'~'
+READ 3 75 at 26.801 full-span 0.38
+frame status b'~'
+READ 4 55 at 33.8 full-span 0.04
+frame status b'~'
+READ 5 65 at 40.8 full-span 0.1
+frame status b'~'
+RELEASED=53437901

@@ -1,0 +1,29 @@
+{
+  "confirmed_30dB": true,
+  "direction": "ZU15 TX1 to SC706 RX1",
+  "order": [
+    55,
+    75,
+    65,
+    65,
+    75,
+    55
+  ],
+  "received": "2026-12-29T08:51:03.854803",
+  "sha256": {
+    "plan.md": "8314906fa527a722a7bd6a78d14a0e9145c9eb84d35891037bc80cb590d9d2ea",
+    "verified_build.json": "a1b8f1e7cbf3bd232b971b5a2bebe568b2ee2485e2a81a8db4f292b080b4045b",
+    "ad9361_init.elf": "6d7d66ac8891494b9b189b0efa9b0d25b02ea2119dbaa1abe3ffcca1ddad7939",
+    "tx_test.c": "0354723ce98208cdf783d744dcfcbe25cee9e3943a3d9b9108295c3dda32743e",
+    "runtime.tcl": "86ef1535a81f377b6a6e790fef4d71351cfb80c136560f2fb98d24458cd57873",
+    "record.py": "e37b9ef165d89ef8c075e2ae969ddbf2193903cb3843f5435c36d315dee50037",
+    "campaign3.py": "f2d94728f481d1f055e4264c14c77b73191581bd19345bf745da3ec007ad84c9",
+    "amendment.md": "950029d807ab1e7a320d13a781f5b7285d709ea954aafd667bc3dc28703cf083",
+    "fixed.md": "ee6c6f5fb272b972d8324efa2ff7ad991b02dafff8adce150cb7747cc3d28189",
+    "manager.tcl": "1ae1b64754f95e5c727ae87722d5d0b4adc6e9e60248f7b9865b1bbb4c116ba5",
+    "verify_artifacts.py": "f609a3ec18fb2a3b522b618092395f97f3ed8e93a0aabc8bede93764ad2ec514",
+    "weak.elf": "42b625ff0ca7261c047deb7de741261dbee3d9e825a645c31348ef949e1bcb9a",
+    "weak18b_host.py": "4bb3b98d0ac0e90d02476b61b12a7d71352e60847376ba2cdcb9821eb06c1f22",
+    "verified.json": "8abf735c16a1172539fe7eb08c4a43f7f2111ceaf827b205f023b023776c2c34"
+  }
+}

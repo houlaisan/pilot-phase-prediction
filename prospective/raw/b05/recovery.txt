@@ -1,0 +1,2 @@
+Post-acquisition JTAG failure programming the fallback, followed by XSDB 5 MHz restoration. Original run retained with QC flag. Independent Vivado readback:
+READBACK_PASS=1 MODE=internal SIGNATURE=505a4931 DONE_INTERNAL=1 DONE_PIN=1

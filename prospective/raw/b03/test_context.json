@@ -1,0 +1,43 @@
+{
+  "confirmed_30dB": true,
+  "direction": "ZU15 TX1 to SC706 RX1",
+  "order": [
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65,
+    65
+  ],
+  "received": "2026-12-29T10:23:49.186879",
+  "sha256": {
+    "plan.md": "3f496db33eac896ee3eceac7e5ed7dc7b8ec8f92a2f879165b2219f7883dfa38",
+    "verified_build.json": "40284c0fafc042f2608660e8e21ce7a00467123b9584950a60d2cac41a5539c8",
+    "ad9361_init.elf": "52138496b4a2b071f4c961a35ed4e2641f16bce609c422e1439d0aa1e343e6e7",
+    "tx_test.c": "6100fc8008e3011724c2467c46255cb2ec9d4b00d0ece24bd6e0a61dfa8e6bd3",
+    "runtime.tcl": "506272b0242bab6f68cee0759ae2b710ed07c68916ab845c5edcf3fa544fab7b",
+    "record.py": "a1817cc6fbfd2acfdeb43fdc36bb56316f305475b643282df89ad9235a8aca63",
+    "campaign3.py": "c490fb31581a85d65821226133838332b039488f596bcd0f63dce7248443138a",
+    "predictions.csv": "6b557a87f7c8c09ef7b64372215db4665d249ae1fbe94069c997c70973810890",
+    "manifest60.json": "9f1a75a4a1ac2cb3ddb2c2d9970417f141ed13899a171a797ab73b415ca703c6",
+    "manager.tcl": "3e744fd873e78e518752f02460d4b45b06b8d5c6e6306dc5f063f5d030529c8d",
+    "verify_artifacts.py": "f609a3ec18fb2a3b522b618092395f97f3ed8e93a0aabc8bede93764ad2ec514",
+    "weak.elf": "42b625ff0ca7261c047deb7de741261dbee3d9e825a645c31348ef949e1bcb9a",
+    "weak18b_host.py": "4bb3b98d0ac0e90d02476b61b12a7d71352e60847376ba2cdcb9821eb06c1f22",
+    "verified.json": "e96f1d73626fe2cf9676418a38c1e09791b66ced0f1d85a56f2000eb974055b4"
+  }
+}

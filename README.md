@@ -1,0 +1,74 @@
+# Pilot placement for carrier phase prediction
+
+**Offline reproducibility package · v1.0.0**  
+When does an extra pilot improve a carrier phase prediction? This repository includes finite-budget certificates, simulation code and 344 conducted IQ records from two independently clocked AD9361 radios. It covers the numerical and measurement results for a study of ambiguity-aware pilot placement. The hardware experiments use a wired link.
+
+[Study map](PAPER_MAP.md) · [Results and limitations](EVIDENCE.md) · [Data dictionary](DATA.md) · [Versioned download](https://github.com/houlaisan/pilot-phase-prediction/releases/tag/v1.0.0)
+
+The scripts run locally. No radios, vendor tools or credentials are required.
+
+## Quick start
+
+Use a short, writable path. The tested runtime is 64-bit CPython 3.13.5 on Windows. Use a fresh environment. From the extracted package or cloned repository root run
+
+    python -B run.py check
+    python -m pip install -r requirements.txt
+    python -B run.py certificate ../bounds
+    python -B run.py main ../pilot_comparison
+
+The check uses only the standard library. The other commands use the pinned numerical packages. Each analysis needs a fresh output path outside this directory. Keep assertions on. Run the article pipeline, including figure generation, with
+
+    python -B run.py all ../replication
+
+A complete run also exports selected table rows in paper_tables/. After installing dependencies, the analysis runs offline. No boards, vendor tools, accounts, proprietary drivers or hardware programming steps are needed. Keep the file bytes unchanged when unpacking or cloning. The root SHA256SUMS covers all supplied files except itself. It detects file changes, not authorship or acquisition time.
+
+## What to run and where to look
+
+Replace MODE and OUTPUT in `python -B run.py MODE OUTPUT`. Paths below are relative to OUTPUT.
+
+| Mode | Question | First output to read |
+|---|---|---|
+| certificate | Can four pilots beat every triple at the specified budget? | certificate/certificate.csv and console counts. See certificate/cell.csv for the separate figure receiver. |
+| charged | Can one charged design cover multiple prediction horizons? | charged/charged.zip, especially bounds.csv, odd.csv and batches.csv |
+| returns | Which cycle slips rotate the predicted phase? | returns/horizon.csv, returns/history.csv and returns/summary.csv |
+| main | Can an optimized pair catch a triple at equal retained sample count? | main/history_summary.csv and main/folds.csv |
+| main | When does a fixed nonuniform split help? | main/allocation_summary.csv, main/allocation_windows.csv and main/line_check.csv |
+| discovery | Can a geometry score rank error, and where do off-peak estimates land? | discovery/rank.csv and discovery/off.csv |
+| prospective | Which branch predictor wins when the rules disagree? | prospective/inference.csv, reload_votes.csv and layout_hits.csv |
+
+The [interpretation guide](EVIDENCE.md) gives numerical targets, failed comparisons, acquisition exceptions and limitations. [Data notes](DATA.md) describe the raw files and windows. Acquisition notes are frozen records of procedures and amendments. No commands from those notes are required to replay the data.
+
+
+## Full paper and supplementary checks
+
+The [paper map](PAPER_MAP.md) lists exact output files and dependencies. The modes below also work separately. Give each invocation a different, nonexistent output folder. On Windows, keep the path short.
+
+| Mode | Contents |
+|---|---|
+| core | Six core modules above. Useful for checking an installation. |
+| radio | Replay the 32-sample and 16-sample comparisons, short-history controls, weak tones, historical two-record scan and allocation diagnostics. |
+| channels | Generate Fig. 4 and repeat the fading-bin and diffusion calculations. For Fig. 3 itself use radio. |
+| design | Regenerate the finite pair benchmark, position and split comparisons, two families of correction-gain trials and posterior-risk controls. |
+| bounds | Recompute the four budgets of Fig. 2(b), check the upper and lower bounds, repeat the continuous search at 480 and compute the ablations and numerical diagnostics. |
+| all | Combine core, radio, channels, design and bounds. In the output root, Figure_01.pdf to Figure_05.pdf follow manuscript numbering. |
+| selection | Optional long run. Regenerate the 512-seed training/test grid and confidence bands used in Supplement S-III. |
+| deep | Optional long run. Rebuild the two critical-budget meshes and the continuous fixed-ratio data for Fig. 2(c). |
+
+The two slow provenance checks use extra runs because the regular pipeline already ships their intermediate inputs. To request them explicitly, run
+
+    python -B run.py selection ../selection_run
+    python -B run.py deep ../mesh_run
+
+Leave Python assertions on. Use a dedicated local environment. If memory is limited, set TSP_JOBS and FREE_JOBS to 1 before a long run. For readability the paper rounds upper bounds upward and lower bounds downward. A simulated receiver and a certified bound are distinct outputs. A small difference between interval centers alone does not prove a strict inequality.
+
+## Reuse and attribution
+
+* **Code** in Python, C++ and Octave is available under the [MIT License](LICENSE). Include the copyright and permission notice when redistributing the software or substantial portions of it.
+* **Data and documentation** are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This covers measurements, acquisition records, reference tables, data archives and documentation. See the [license text](LICENSE-DATA.txt). Credit the contributors, link the source and license, and indicate changes.
+* Dependencies retain their own licenses. The research manuscript is outside this repository.
+
+Suggested attribution for materials in this release
+
+> Pilot Phase Prediction contributors (2026). *Pilot placement for carrier phase prediction*, v1.0.0. [Source](https://github.com/houlaisan/pilot-phase-prediction/tree/v1.0.0). Data and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Acquisition notes preserve the original experiment names and may mention lab-only tools. Follow [PAPER_MAP.md](PAPER_MAP.md) for current paths. The default workflow uses Python. Optional C++ and Octave cross-checks are described separately.

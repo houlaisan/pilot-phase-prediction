@@ -1,0 +1,41 @@
+# Interpretation and checks
+
+## Two numerical arguments at the same net energy
+
+For the point-count comparison at total budget 1200 and charge fraction 1/16, the net budgets for two through five pilots are 1050, 975, 900 and 825. In certificate/certify.py, 150-bit Arb arithmetic checks all 43,680 triples at 975. The first bound excludes 39,929. The remaining 367,598 cells clear the threshold. At 900, the four-pilot upper bound is about 628.196 × 10⁻⁶, below the reported conservative triple lower bound 635 × 10⁻⁶. The integer 629 is a rounded-up upper bound. The additional floating-point scan and Monte Carlo checks in crosscheck.py are diagnostics.
+
+For the expansion comparison at 900, certificate/cell.py instead evaluates a cellwise angle receiver with 160-bit balls. Its bound is about 612.382 × 10⁻⁶, below the two-term value 613.078 × 10⁻⁶. The first receiver alone does not establish this sign. The supporting note cell.md retains references to related checks in the full simulation archive. The independent charged calculation at N=12 uses 180-bit balls. It checks the five specified even horizons, odd-target orbits and simulation comparisons. The charged checker tests six altered fields and compares 1,782 fields excluding timing. In standalone mode it reads the supplied event table. In all mode it reads the replayed table.
+
+## Three separate radio questions
+
+**Horizon.** Four batches of 80 returns give 320 events. The 8 ms pair misses 134 turn counts. Of these, 125 affect a 4 ms prediction and zero affect an 8 ms prediction. A phase-invariant turn error can still coexist with other estimation errors. Retaining the slope gives 0.770° RMS for the long pair versus 0.807° for the triple on these returns. Keep the 30 earlier returns separate.
+
+**Observation history.** In main/history_summary.csv use att=65, budget=16. Positive reduction_pct means smaller mean squared chord loss for the triple. Each row uses 12 software reloads. Intervals lo and hi describe the paired absolute loss difference across reloads. Training folds overlap. The t intervals describe variation on this bench.
+
+| IQ convention | History samples | Pair | Triple | Reduction | Triple wins |
+|---|---:|---:|---:|---:|---:|
+| Raw, primary | 4 | 0.011516 | 0.003397 | 70.5% | 12/12 |
+| Half-code centered | 4 | 0.005024 | 0.001337 | 73.4% | 12/12 |
+| Raw | 240 | 0.003614 | 0.003344 | 7.5% | 9/12 |
+| Half-code centered | 240 | 0.001167 | 0.001278 | −9.5% | 1/12 |
+
+Longer history and centering are post hoc here. At four history samples the selected gap is 1 ms in all folds. Its prediction is twice the final phase minus the first phase modulo a turn. A turn error cancels and the difference amplifies noise. With 240 samples the chosen gap is 8 ms. The raw long-history difference interval contains zero and the centered comparison reverses sign. Do not infer a residual triple advantage. Projecting out a +40 kHz line over the entire frame gives 70.38% in the short comparison. This noncausal sensitivity does not establish absence of interference.
+
+**Allocation.** Select code=raw, mode=primary, scheme=theory. At 55, 65 and 75 dB TX attenuation the nonuniform design wins 12, 8 and 0 of 12 reloads. At 65 dB the mean favors equal splitting despite the win count. Removing pilot frequency rounding still gives larger mean loss for the nonuniform split. Centering changes the win count to 11 at 65 dB while the mean still favors equal splitting. This is a fixed, discretized receiver comparison. It cannot decide a theorem about globally optimized designs.
+
+## Keep discovery and confirmation separate
+
+Discovery uses 96 shared windows at 65 dB and 62 layouts. The prespecified ranking comparison failed. Spearman correlations with observed mean loss were 0.571 for total and 0.601 for height. Of 333 off-peak combinations, the fixed rule located 324 and the refitted rule located 330. The aggregate hit rate is descriptive. The same IQ contributes to multiple layouts.
+
+The new prospective sample uses only the 17 layouts with different frozen predictions for the primary comparison. Use the center row of inference.csv. There are 63 off-peak combinations in 25 windows. Of these windows 19 favor the refit, 4 favor the fixed rule and 2 tie. Another 935 windows have no off-peak event. Net votes by reload are 3, 3, 3, 4, 0, 2. The two-sided sign-flip result is 4/64 = 0.0625. **The primary criterion failed at 0.05.** The calculation assumes independent sign-symmetric reload totals under the null. Raw codes give 0.03125 as a sensitivity only. The strict QC subset gives 0.25. At site 14 the refit locates 11 of 12 events across five reloads. This does not establish a risk ordering across layouts.
+
+The main and discovery references prefixed ref_ were regenerated during packaging for regression testing, except for the original interference table. The returns and numerical reference tables and the prospective tables come from archived runs. Comparing output to reference is a reproducibility check, not independent experimental evidence.
+
+
+## Additional studies in RC2
+
+The balanced scan supersedes the early fixed-order scan for the primary allocation comparison. For the 65 dB raw-code comparison, the unequal split wins 127 of 192 windows but loses on average. The three largest excesses sum to 0.697 versus 0.504 overall. No event is excluded. The ladder uses a different location and a different split and its mean loss is 26.7% below equal splitting.
+
+The 1,225 integer-grid splits are the same at each site. At P=480 the signed Haar loss differences (site 11 minus site 10, in millionths) are −136 and −458 with site-11 powers, then +277 and +572 after reoptimization, for h=2 and 10. The numbers apply to this grid. Continuous optimization of a specified corrected fit is a separate comparison.
+
+With the fixed channel receivers at 5 dB Rician factor, W=40 degrees per step, rho=1000, charge fraction 0.15 and zero phase diffusion, the first power bin has about 1.076% of draws and 80.1% of the mean loss difference. This is a channel simulation, not a measured fading distribution.

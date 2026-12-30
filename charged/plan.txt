@@ -1,0 +1,14 @@
+This is a post-design stress test, not a preregistered search. The design
+was selected after preliminary bound calculations on earlier grid powers.
+The theorem applies to all fees 35 to 40 at budget 600, all phases and
+slopes on the torus and h in {2,4,6,8,10} for N=12. Use times 0,10,12,
+powers 152,32,296 and cuts 16,12,18. Evaluate the largest possible pair
+budget 530 in favor of the comparator. Verify the deterministic inequalities
+at 180 bits against the analytic score lower bound on every preplanned pair.
+Simulation checks implementation, not the proof. At uniform phase/slope use
+Philox 820001..820024, 65536 draws each. Pair alternative minus feasible
+WLS within seed for known correct lift, no lift and optimal pair, 5x3 cells.
+Report all signed-rank tests and Holm adjustment plus pointwise and Bonferroni
+t intervals. For the six odd h compare alias partners. Cross-check archive H,
+three history sizes and two deletion modes using whole-batch TV vertices.
+No optimizer, archive or random seed is tuned on these draws.
