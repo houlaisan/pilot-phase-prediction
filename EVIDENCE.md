@@ -45,3 +45,11 @@ With the fixed channel receivers at 5 dB Rician factor, W=40 degrees per step, r
 The allocation uses 84 pilot samples. Nominal per-sample values of 27, 17 and 7 dB give design budgets near 42,100, 4,210 and 421. The receiver rounds its initial frequency to multiples of 1,250 Hz, derotates within each window, then fits a single tone to four complex sums. At 7 dB the first window has one sample worth about 5.01 units. The continuous example at 420 gives it 3.06 units. Re-evaluating the same two-point bound for the rounded split gives about 0.00275 in the ideal model. The continuous example's larger bound does not transfer.
 
 In `radio_checks.py`, 28.4, 18.2 and 8.2 dB are fixed, approximate inputs for a post hoc sensitivity calculation. They are neither calibration measurements nor design inputs. The local approximation assumes a correct branch, linear phase errors and independent white noise. The reported loss also includes receiver effects and possible branch errors. Ratios depend on the proxy and centering. These comparisons test ordering under a specified receiver and do not establish absolute efficiency.
+
+## Frequency branches after half-code centering
+
+This analysis was added after the original comparison. Table VI retains all raw-code windows. The centered replay uses all 192 windows per setting, and classifies frequency errors separately from the measured phase loss.
+
+For the 75 dB high-energy split (1,39,5,39), the counts at branches −5, 0, +5 and +10 are 22, 135, 34 and 1. Both reference spans give the same labels. All 12 reloads contribute nonzero labels. Those 57 fits contribute 95.37% of summed loss. The mean is 0.083045 over all windows and 0.005465 on branch zero. The approximate local prediction is 0.004507 at an estimated 8.13 dB. Conditioning on branch zero selects a subset of outcomes. The ratio 1.21 is descriptive and does not establish estimator efficiency or a calibrated noise floor.
+
+At 55 dB all centered fits are classified on branch zero, yet the equal and high-energy means remain about 6.9 and 3.7 times their local predictions. We have not isolated the cause. The sensitivity check cannot validate an asymptotic minimax expansion on hardware.

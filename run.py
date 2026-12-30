@@ -15,7 +15,7 @@ def verify():
 
 def run():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','figure2','bounds','deep','selection','core'])
+    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','figure2','bounds','deep','selection','branches','core'])
     cli.add_argument('output',nargs='?',type=Path)
     a=cli.parse_args()
     verify()
@@ -67,6 +67,10 @@ def run():
         cmd(d,'line_check.py')
         cmd(d,'interference.py','--out','.')
         for s in ['history_summary.csv','folds.csv','allocation_summary.csv','interference.csv']:compare(d/s,d/('ref_'+s))
+    if a.mode in ['branches','radio','all']:
+        if a.mode=='branches':stage('main')
+        shutil.copyfile(ROOT/'branch_checks.py',out/'branch_checks.py')
+        cmd(out,'branch_checks.py')
     if a.mode in ['all','core','discovery']:
         d=stage('discovery')
         for s in ['geometry','diagnostics','sweep','compare']:cmd(d,s+'.py')

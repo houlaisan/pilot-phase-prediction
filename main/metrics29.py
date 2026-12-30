@@ -81,7 +81,7 @@ def stable(z,att,hist=4):
     guess=b-slope*gap
     errors[f'slope_{gap}_{m}']=wrap(b+(b-guess-wrap(e-guess))/gap-target)
   yield B,errors
-def profile(z,t,nfft=8192):
+def profile(z,t,nfft=8192,return_frequency=False):
  v=np.zeros((len(z),65),complex);v[:,t]=z
  a=abs(np.fft.fft(v,nfft,axis=1));ii,j=np.where((a>=np.roll(a,1,axis=1))&(a>np.roll(a,-1,axis=1)))
  w=2*np.pi*j/nfft
@@ -92,7 +92,8 @@ def profile(z,t,nfft=8192):
  v=(z[ii]*np.exp(-1j*w[:,None]*t)).sum(1)
  order=np.lexsort((-abs(v),ii));win=order[np.r_[True,np.diff(ii[order])!=0]]
  assert len(win)==len(z)
- return np.angle(v[win])+65*w[win]
+ phi=np.angle(v[win])+65*w[win]
+ return (phi,w[win]) if return_frequency else phi
 def allocation(z,att,tests):
  fc=np.fft.fftfreq(8192,1/fs)[np.argmax(abs(np.fft.fft(z[:1024],8192)))]
  raw=fc*2*np.pi/fs;coarse=2*np.pi*np.rint(fc/1250)/96
