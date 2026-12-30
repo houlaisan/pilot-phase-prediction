@@ -1,6 +1,6 @@
 # Reproducing the manuscript
 
-Run from the package root with Python assertions enabled. Each row below assumes a new output directory. In all mode the six core studies and the radio, design, bounds and channels additions share that directory. The five plots use their article numbers. Figure 3 is documented in Figure_03_setup.md. Table I is notation. No numerical run is required for the algebraic theorem statements.
+Run from the package root with Python assertions enabled. Each row below assumes a new output directory. In all mode the six core studies and the radio, design, bounds and channels additions share that directory. Figures 1 through 5 use the current numbering. Figure_03_setup.md documents the cabled setup. Table I is notation. No numerical run is required for the algebraic theorem statements.
 
 | Article or supplement | Mode | Where to look in the output tree |
 |---|---|---|
@@ -9,15 +9,17 @@ Run from the package root with Python assertions enabled. Each row below assumes
 | Sec. IV · one design across five horizons | charged | charged/charged.zip contains bounds, odd-orbit controls, power and batch checks. |
 | Fig. 2 · price, surplus over leading order, and energy transfer | figure2 or bounds | In numerical/code, generate_supports.py enumerates 376 folded pairs, the lower and cell checks feed finite12.csv, and numerical/proofs/envelope.py builds 40 fixed-ratio rows. The plot uses the regenerated tables. The standalone figure2 mode also exports Figure_02.pdf. |
 | Table IV and supplementary Table VII | design | retune/tests.csv, column integral for fixed11 and own, multiplied by one million. The corrected allocation controls are in target/contrasts.csv. See retune/transfer.csv and the experiment plans. |
-| Fig. 3 · two-radio photograph | [Setup](TESTBED.md) | Single conducted TX1 to RX1 path. Optional local input to export_figures.py. |
-| Table V and Fig. 4 · retuning | returns | returns/summary.csv, history.csv and horizon.csv. Radio mode also generates returns/horizon.pdf and heldout.csv. |
-| Fig. 5 · fixed receivers under fading and phase diffusion | channels | returns/F7.pdf, wireless.csv, switches.csv, noise.csv and mc_check.csv. |
+| Fig. 3(a) · two-radio link | [Setup](TESTBED.md) | Diagram in the public replay. The local typeset figure includes board photos. |
+| Fig. 3(b) · one 2 ms slip | figure3 | figure3/trace.csv contains 480 samples. anchors.csv gives the two pilot phases, predicted and reference phases and the errors at 9 and 10 ms. |
+| Fig. 3(c) · 320 returns | figure3 | figure3/summary.csv, d=8, and all_events.csv. Offline unwrapping is a diagnostic. |
+| Table V · retuning | returns | returns/summary.csv, history.csv and horizon.csv. Radio mode retains the earlier eight-horizon diagnostic in returns/horizon.pdf and the held-out comparison in heldout.csv. |
+| Fig. 4 · fixed receivers under fading and phase diffusion | channels | returns/F7.pdf, wireless.csv, switches.csv, noise.csv and mc_check.csv. |
 | Table VI · balanced record order | main | main/allocation_summary.csv, raw, primary, ascending att. Equal is baseline. Candidate is selected by the scheme field. The nonuniform and ladder columns use separate counts. |
 | Table VI and S-III · post hoc frequency branches | branches | centered_windows.csv, centered_summary.csv, centered_snr.csv and branch75_counts.csv. Also run in radio and all. |
 | Table VI and S-III · receiver checks | radio | tableVI_scale.csv checks six allocations and contrasts raw and centered loss with a local approximation at the original fixed proxy values. Use centered_summary.csv for the new record-derived SNR comparison. early_search.csv covers 30 earlier returns, three frequency spans and two FFT grids. |
 | Supplement S-I | bounds | numerical/code/lower, cell.py, upper and free.md. The relative signs are in independent/finite_signs.csv. The file independent/R11_19_contrasts.csv uses an earlier equation identifier for the correction ablation. Filter first=lift_only and second=both. |
 | S-II · folds and supports | bounds | numerical/code/supports.csv is a figure input. lower/falsify12.py and combine.py check the folded candidates and dual witnesses. independent/fold_scale.csv checks the scaling example. |
-| Fig. 6 and Table VIII | radio | checks/F5.pdf, checks/slips.csv, checks/sensitivity.csv and returns/tail_events.csv. |
+| Fig. 5 and Table VIII | radio | checks/F5.pdf, checks/slips.csv, checks/sensitivity.csv and returns/tail_events.csv. |
 | Table IX · weaker tones | radio | returns/levels.csv, weak_slope.csv. The old fixed-order comparison at 65 dB is in legacy_rounding.csv. |
 | S-III · 16 samples and extra history | main | main/history_summary.csv and folds.csv. Filter budget=16 and att=65. The gap and first length are encoded in selected. The 1 ms slope rule matches the plain rule modulo a full turn. |
 | S-III · rare losses | radio | influence65.csv ranks paired excess losses for all 192 windows, retaining the largest three. |

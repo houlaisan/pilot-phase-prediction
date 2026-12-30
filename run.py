@@ -15,7 +15,7 @@ def verify():
 
 def run():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','figure2','bounds','deep','selection','branches','core'])
+    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','figure3','figure2','bounds','deep','selection','branches','core'])
     cli.add_argument('output',nargs='?',type=Path)
     a=cli.parse_args()
     verify()
@@ -37,6 +37,12 @@ def run():
         print('Compared',actual.name,'rows',len(x),flush=True)
     def stage(name):
         return shutil.copytree(ROOT/name,out/name)
+    if a.mode in ['figure3','radio','all']:
+        fig=out/'figure3'
+        fig.mkdir()
+        cmd(fig,ROOT/'make3.py')
+        if a.mode=='figure3':
+            shutil.copyfile(fig/'Figure_03.pdf',out/'Figure_03.pdf')
     if a.mode in ['all','core','certificate']:
         d=stage('certificate')
         for s in ['certify','crosscheck','cell']:cmd(d,s+'.py')
