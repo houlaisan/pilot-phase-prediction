@@ -1,9 +1,9 @@
 # Pilot placement for carrier phase prediction
 
-**Offline reproducibility package · v1.0.0**  
+**Offline reproducibility package · v1.1.0**  
 When does an extra pilot improve a carrier phase prediction? This repository includes finite-budget certificates, simulation code and 344 conducted IQ records from two independently clocked AD9361 radios. It covers the numerical and measurement results for a study of ambiguity-aware pilot placement. The hardware experiments use a wired link.
 
-[Study map](PAPER_MAP.md) · [Results and limitations](EVIDENCE.md) · [Data dictionary](DATA.md) · [Versioned download](https://github.com/houlaisan/pilot-phase-prediction/releases/tag/v1.0.0)
+[Study map](PAPER_MAP.md) · [Results and limitations](EVIDENCE.md) · [Data dictionary](DATA.md) · [Versioned download](https://github.com/houlaisan/pilot-phase-prediction/releases/tag/v1.1.0)
 
 The scripts run locally. No radios, vendor tools or credentials are required.
 
@@ -15,6 +15,7 @@ Use a short, writable path. The tested runtime is 64-bit CPython 3.13.5 on Windo
     python -m pip install -r requirements.txt
     python -B run.py certificate ../bounds
     python -B run.py main ../pilot_comparison
+    python -B run.py figure2 ../bridge
 
 The check uses only the standard library. The other commands use the pinned numerical packages. Each analysis needs a fresh output path outside this directory. Keep assertions on. Run the article pipeline, including figure generation, with
 
@@ -46,15 +47,16 @@ The [paper map](PAPER_MAP.md) lists exact output files and dependencies. The mod
 | Mode | Contents |
 |---|---|
 | core | Six core modules above. Useful for checking an installation. |
-| radio | Replay the 32-sample and 16-sample comparisons, short-history controls, weak tones, historical two-record scan and allocation diagnostics. |
+| radio | Replay the 32-sample and 16-sample comparisons, short-history controls, weak tones, historical two-record scan and allocation diagnostics. Check the integer splits and residual-frequency search in Table VI and Supplement S-III. |
 | channels | Generate Fig. 4 and repeat the fading-bin and diffusion calculations. For Fig. 3 itself use radio. |
 | design | Regenerate the finite pair benchmark, position and split comparisons, two families of correction-gain trials and posterior-risk controls. |
-| bounds | Recompute the four budgets of Fig. 2(b), check the upper and lower bounds, repeat the continuous search at 480 and compute the ablations and numerical diagnostics. |
+| figure2 | Rebuild all three panels of Fig. 2 and compare the new support and fixed-ratio tables with their references. |
+| bounds | Run figure2, check the upper and lower bounds, repeat the continuous search at 480 and compute the ablations and numerical diagnostics. |
 | all | Combine core, radio, channels, design and bounds. In the output root, Figure_01.pdf to Figure_05.pdf follow manuscript numbering. |
 | selection | Optional long run. Regenerate the 512-seed training/test grid and confidence bands used in Supplement S-III. |
 | deep | Optional long run. Rebuild the two critical-budget meshes and the continuous fixed-ratio data for Fig. 2(c). |
 
-The two slow provenance checks use extra runs because the regular pipeline already ships their intermediate inputs. To request them explicitly, run
+Selection and deep also rebuild inputs that all takes from archived files. The fixed-ratio sweep for Fig. 2(c) runs in both all and deep. To request them explicitly, run
 
     python -B run.py selection ../selection_run
     python -B run.py deep ../mesh_run
@@ -69,6 +71,6 @@ Leave Python assertions on. Use a dedicated local environment. If memory is limi
 
 Suggested attribution for materials in this release
 
-> Pilot Phase Prediction contributors (2026). *Pilot placement for carrier phase prediction*, v1.0.0. [Source](https://github.com/houlaisan/pilot-phase-prediction/tree/v1.0.0). Data and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> Pilot Phase Prediction contributors (2026). *Pilot placement for carrier phase prediction*, v1.1.0. [Source](https://github.com/houlaisan/pilot-phase-prediction/tree/v1.1.0). Data and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Acquisition notes preserve the original experiment names and may mention lab-only tools. Follow [PAPER_MAP.md](PAPER_MAP.md) for current paths. The default workflow uses Python. Optional C++ and Octave cross-checks are described separately.

@@ -20,3 +20,8 @@ The ZU15 transmitter and SC706 receiver used independent clocks and AD9361 radio
 ## Provenance
 
 Software reloads within a bench session do not represent independent devices or days. Local acquisition plans and hashes document the analysis sequence without third-party timestamp certification. Files named qc.pass and qc.flag record capture status. JSONL entries contain frame timing and settings. Hardware build names and hashes in manifests preserve provenance only. No hardware images are included. Tables and scripts use zero-based indices unless stated otherwise. Use the script relative to its enclosing experiment to interpret a repeated name such as b00.
+
+## Derived checks in radio mode
+
+* `tableVI_scale.csv` reports the design inputs (nominal_dB and nominal_rho), four integer counts for the equal and site-14 designs, a fixed sensitivity input (proxy_dB), local variance including a separate 31-sample reference, and losses before and after half-code centering. The last field counts reloads with lower mean loss after centering. The code also checks the site-8 counts against the acquisition settings.
+* `early_search.csv` reports two-window single-tone fits on the first 30 retunings. The repeated fits at different FFT sizes and search widths use the same windows. They do not add independent trials.

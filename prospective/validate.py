@@ -34,7 +34,7 @@ def check(d):
 if __name__=='__main__':
  allrows=[]
  from concurrent.futures import ProcessPoolExecutor
- with ProcessPoolExecutor(max_workers=3) as ex:
+ with ProcessPoolExecutor(max_workers=int(os.environ.get('TSP_JOBS','3'))) as ex:
   for r in ex.map(check,sorted((here/'raw').glob('b??'))):allrows+=r
  a=pd.DataFrame(allrows,columns='block slot win j omegaError lossError'.split())
  a.to_csv('grid_check.csv',index=False)

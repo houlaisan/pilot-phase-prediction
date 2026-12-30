@@ -33,6 +33,6 @@ if __name__=='__main__':
     verify_manifest()
     (here/'results').mkdir(exist_ok=True)
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(max_workers=3) as e:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get('TSP_JOBS','3'))) as e:
         for name in e.map(fit,sorted((here/'raw').glob('b??'))):print('fit',name,flush=True)
 

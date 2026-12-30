@@ -15,7 +15,7 @@ def verify():
 
 def run():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','bounds','deep','selection','core'])
+    cli.add_argument('mode',choices=['check','certificate','charged','returns','main','discovery','prospective','all','radio','channels','design','figure2','bounds','deep','selection','core'])
     cli.add_argument('output',nargs='?',type=Path)
     a=cli.parse_args()
     verify()
@@ -73,7 +73,7 @@ def run():
         compare(d/'rank.csv',d/'ref_rank.csv')
     if a.mode in ['all','core','prospective']:
         cmd(out,ROOT/'prospective/replay60.py',str(out/'prospective'))
-    if a.mode in ['all','radio','channels','design','bounds','deep','selection']:
+    if a.mode in ['all','radio','channels','design','figure2','bounds','deep','selection']:
         from paper import extend
         extend(out,a.mode)
     print('PASS',a.mode,flush=True)

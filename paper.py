@@ -36,6 +36,8 @@ def extend(dest,mode):
         copy('allocation')
         shutil.copy2(HERE/'diagnostics61.py',dest)
         run('diagnostics61.py')
+        shutil.copy2(HERE/'radio_checks.py',dest)
+        run('radio_checks.py')
     if mode in ('all','channels'):
         if mode!='all':
             d=copy('returns')
@@ -47,7 +49,7 @@ def extend(dest,mode):
             run('returns/'+f+'.py')
         for f in ['wireless','noise','mc_check','switches','fade_bins']:
             compare(d/(f+'.csv'),d/'ref'/(f+'.csv'))
-    if mode in ('all','design','bounds','deep','selection'):
+    if mode in ('all','design','bounds','deep','selection','figure2'):
         u=copy('numerical')
         c=u/'code'
         with zipfile.ZipFile(u/'reference.zip') as z:z.extract('free.csv',u/'ref')
@@ -62,9 +64,21 @@ def extend(dest,mode):
         check_fields('finite_pair',['finite.csv','contrasts.csv','summary.csv','weight.csv','orbit.csv'])
         for f in ['portable_gain','quadrature','portable_check']:run('robustness/'+f+'.py',c)
         check_fields('robustness',['gains.csv','repeat_gains.csv','quadrature.csv'])
+    if mode in ('all','bounds','figure2'):
+        # Recompute all three panels. Keep reference values only for comparison.
+        run('numerical/code/generate_supports.py')
+        for step in ['lower/lower12','lower/verify12','lower/check12','lower/falsify12','cell','combine']:
+            run('numerical/code/'+step+'.py')
+        run('numerical/proofs/envelope.py')
+        compare(u/'proofs/continuous.csv',c/'continuous_reference.csv')
+        shutil.copyfile(u/'proofs/continuous.csv',c/'continuous.csv')
+        run('numerical/code/plots.py')
+        if mode=='figure2':
+            shutil.copyfile(c/'Bridge.pdf',dest/'Figure_02.pdf')
+            return
     if mode in ('all','bounds'):
         i=copy('independent')
-        for s in ['lower/lower12','lower/verify12','lower/check12','lower/falsify12','upper/amplitude','upper/check','upper/ablation','upper/causal','cell','combine','free','cross','fourier','robust','plots']:
+        for s in ['upper/amplitude','upper/check','upper/ablation','upper/causal','free','cross','fourier','robust']:
             run('numerical/code/'+s+'.py')
         run('numerical/compare.py')
         for s in ['effects','enclose','ablate19','factorial']:run('independent/'+s+'.py',c)
@@ -77,9 +91,7 @@ def extend(dest,mode):
         run('independent/fresh_nodes.py')
         run('independent/enclose.py')
         run('numerical/proofs/envelope.py')
-        # Check matched site choices and reported gain from the separate ratio-constrained study.
-        for name in ['mf','mt','pct']:
-            np.testing.assert_allclose(pd.read_csv(u/'proofs/continuous.csv')[name],pd.read_csv(c/'continuous.csv')[name],rtol=1e-6,atol=1e-8)
+        compare(u/'proofs/continuous.csv',c/'continuous_reference.csv')
     if mode=='selection':
         v=copy('selection')
         for f in ['radio_grid','pool_grid','pool_bands']:run('selection/'+f+'.py')

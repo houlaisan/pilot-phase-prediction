@@ -82,6 +82,8 @@ def exclude_triples(P,cap,step=10):
                     if float(bound)<worst:
                         worst=float(bound);where=(h,D,m,k,l,u)
     assert count==comb(65,3)
+    if P==975 and step==10:
+        assert (count,local,blocks)==(43680,39929,367598)
     print('triple signal',P,'triples',count,'score-only',local,'share cells',blocks,'diagnostic minimum on remaining cells',worst,where)
 def check():
     print('alpha=1/16 net 2,3,4,5:',[1200-75*j for j in range(2,6)])
@@ -110,6 +112,7 @@ def check():
             print(P,'lower',lo,'upper',vals[-1],'two terms',H,flush=True)
             assert lo>A(exact_bounds[P][0]) and vals[-1]<A(exact_bounds[P][1])
             w.writerow([P,d,' '.join(map(str,p)),' '.join(map(str,z)),lo,*vals,H])
+    # Screen with the conservative 635e-6 bound before the stronger cell test.
     exclude_triples(975,'.000635')
     exclude_triples(420,'.00161')
 if __name__=='__main__':check()

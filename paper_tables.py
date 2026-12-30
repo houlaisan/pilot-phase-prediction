@@ -32,6 +32,9 @@ def export(out):
     s=s[['baseline','candidate','wins']].rename(columns=dict(baseline='equal',candidate='high_energy',wins='high_energy_wins'))
     s['ladder']=a.query("scheme=='ladder'").set_index('att').candidate
     np.testing.assert_array_equal(s[['equal','high_energy','ladder']].round(6),[[.000658,.000331,.000332],[.003788,.006412,.002777],[.043240,.156123,.193577]])
+    scale=read('tableVI_scale').query("method=='theory'").set_index('tx_dB')
+    s.insert(0,'nominal_rho',scale.nominal_rho)
+    np.testing.assert_array_equal(s.nominal_rho.round(),[42100,4210,421])
     emit(s.reset_index(),'VI')
     p=read('returns/horizon').query('h==1')
     h=read('returns/events').query("cohort=='new' and group=='H' and n==4")
