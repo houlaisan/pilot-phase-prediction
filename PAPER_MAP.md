@@ -1,6 +1,6 @@
 # Reproducing the manuscript
 
-Run from the package root with Python assertions enabled. Each row below assumes a new output directory. In all mode the six core studies and the radio, design, bounds and channels additions share that directory. Figures are copied there as Figure_01.pdf through Figure_05.pdf. Table I is notation. No numerical run is required for the algebraic theorem statements.
+Run from the package root with Python assertions enabled. Each row below assumes a new output directory. In all mode the six core studies and the radio, design, bounds and channels additions share that directory. The five plots use their article numbers. Figure 3 is documented in Figure_03_setup.md. Table I is notation. No numerical run is required for the algebraic theorem statements.
 
 | Article or supplement | Mode | Where to look in the output tree |
 |---|---|---|
@@ -9,14 +9,15 @@ Run from the package root with Python assertions enabled. Each row below assumes
 | Sec. IV · one design across five horizons | charged | charged/charged.zip contains bounds, odd-orbit controls, power and batch checks. |
 | Fig. 2 · price, surplus over leading order, and energy transfer | figure2 or bounds | In numerical/code, generate_supports.py enumerates 376 folded pairs, the lower and cell checks feed finite12.csv, and numerical/proofs/envelope.py builds 40 fixed-ratio rows. The plot uses the regenerated tables. The standalone figure2 mode also exports Figure_02.pdf. |
 | Table IV and supplementary Table VII | design | retune/tests.csv, column integral for fixed11 and own, multiplied by one million. The corrected allocation controls are in target/contrasts.csv. See retune/transfer.csv and the experiment plans. |
-| Table V and Fig. 3 · retuning | returns | returns/summary.csv, history.csv and horizon.csv. Radio mode also generates returns/horizon.pdf and heldout.csv. |
-| Fig. 4 · fixed receivers under fading and phase diffusion | channels | returns/F7.pdf, wireless.csv, switches.csv, noise.csv and mc_check.csv. |
+| Fig. 3 · two-radio photograph | [Setup](TESTBED.md) | Single conducted TX1 to RX1 path. Optional local input to export_figures.py. |
+| Table V and Fig. 4 · retuning | returns | returns/summary.csv, history.csv and horizon.csv. Radio mode also generates returns/horizon.pdf and heldout.csv. |
+| Fig. 5 · fixed receivers under fading and phase diffusion | channels | returns/F7.pdf, wireless.csv, switches.csv, noise.csv and mc_check.csv. |
 | Table VI · balanced record order | main | main/allocation_summary.csv, raw, primary, ascending att. Equal is baseline. Candidate is selected by the scheme field. The nonuniform and ladder columns use separate counts. |
 | Table VI and S-III · post hoc frequency branches | branches | centered_windows.csv, centered_summary.csv, centered_snr.csv and branch75_counts.csv. Also run in radio and all. |
 | Table VI and S-III · receiver checks | radio | tableVI_scale.csv checks six allocations and contrasts raw and centered loss with a local approximation at the original fixed proxy values. Use centered_summary.csv for the new record-derived SNR comparison. early_search.csv covers 30 earlier returns, three frequency spans and two FFT grids. |
 | Supplement S-I | bounds | numerical/code/lower, cell.py, upper and free.md. The relative signs are in independent/finite_signs.csv. The file independent/R11_19_contrasts.csv uses an earlier equation identifier for the correction ablation. Filter first=lift_only and second=both. |
 | S-II · folds and supports | bounds | numerical/code/supports.csv is a figure input. lower/falsify12.py and combine.py check the folded candidates and dual witnesses. independent/fold_scale.csv checks the scaling example. |
-| Fig. 5 and Table VIII | radio | checks/F5.pdf, checks/slips.csv, checks/sensitivity.csv and returns/tail_events.csv. |
+| Fig. 6 and Table VIII | radio | checks/F5.pdf, checks/slips.csv, checks/sensitivity.csv and returns/tail_events.csv. |
 | Table IX · weaker tones | radio | returns/levels.csv, weak_slope.csv. The old fixed-order comparison at 65 dB is in legacy_rounding.csv. |
 | S-III · 16 samples and extra history | main | main/history_summary.csv and folds.csv. Filter budget=16 and att=65. The gap and first length are encoded in selected. The 1 ms slope rule matches the plain rule modulo a full turn. |
 | S-III · rare losses | radio | influence65.csv ranks paired excess losses for all 192 windows, retaining the largest three. |
@@ -24,6 +25,13 @@ Run from the package root with Python assertions enabled. Each row below assumes
 | S-III · sample charges and batch sensitivity | bounds and charged | numerical/code/charges.csv and caps.csv, independent/event_deletions.csv, batches.csv in charged/charged.zip |
 | Table X and selection variation | channels and selection | returns/fade_bins.csv. The optional selection mode regenerates selection/pooled.csv and pool_delta.npz from 512 seeds and compares them with the supplied inputs. |
 | S-IV and S-V · finite comparisons and critical charge | design, bounds, deep | finite_pair/finite.csv and weight.csv, numerical/code/upper/causal.csv, independent/split_iv.csv and crossing_iv.csv. The optional deep run reconstructs the numerical/proofs/crit mesh before regenerating the 56-node check. |
+
+## Reading the theory alongside the checks
+
+* Section IV compares preplanned counts at fixed charge. The short adaptive observation at its end applies only to the stated Gaussian tracking regime.
+* Section V, Theorem 2 gives the cold-start placement result with free reads. For the example with N = 8 and m = 4 the separation factor is one on odd k and zero on even k. At h = 4 only odd k change the target. At h = 1 the even shift k = 2 changes the prediction but remains invisible to the midpoint. The placement checks use this target-dependent constraint set.
+* Supplement S-V contains Theorem S1 on stopping, its exponent, the critical charge analysis and the finite checks. See numerical/proofs/crit/local_proof.md and the entries above. The proof of the first-order causal comparison in Theorem 1(3) stays in Appendix A. Former Appendices C and D are now B and C.
+* Section VI and S-III report the receiver studies. Table numbers are unchanged. Code paths such as checks/F5.pdf are historical names. Use the mapping above for the current display numbers.
 
 ## Analysis order and limits
 

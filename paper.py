@@ -104,5 +104,5 @@ def extend(dest,mode):
     if mode=='all':
         from paper_tables import export
         export(dest)
-        for a,b in [('checks/F1','01'),('numerical/code/Bridge','02'),('returns/horizon','03'),('returns/F7','04'),('checks/F5','05')]:
-            shutil.copyfile(dest/(a+'.pdf'),dest/('Figure_'+b+'.pdf'))
+        from export_figures import collect
+        collect(dest,dest)
