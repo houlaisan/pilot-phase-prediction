@@ -22,6 +22,8 @@ Run python -B run.py returns ../pair_replay from the package root with a fresh d
 
 **Horizon.** Four batches of 80 returns give 320 events. The 8 ms pair misses 134 turn counts. Of these, 125 affect a 4 ms prediction and zero affect an 8 ms prediction. A phase-invariant turn error can still coexist with other estimation errors. Retaining the slope gives 0.770° RMS for the long pair versus 0.807° for the triple on these returns. Keep the 30 earlier returns separate.
 
+**Budget and attenuation.** [All planned cells](PILOT_COMPARISONS.md) are reported alongside the primary contrast. The comparison concerns the specified designs and information sets. The two-window receiver can outperform the fixed triple, including at 75 dB with 32 retained samples. A nonzero turn label need not affect the target when the prediction horizon equals the pilot gap.
+
 **Observation history.** Both receivers use the same history only for frequency estimation. Neither adds the historical phase to its fit. The triple at (0, 7, 8) ms uses (2, 4, 10) samples. The pair ends at 8 ms. In each fold, 11 reloads select the gap (1–8 ms), the even sample split and whether the last window supplies a slope. The remaining reload is scored. The stated reduction applies to this receiver class. In main/history_summary.csv use att=65, budget=16. Positive reduction_pct means smaller mean squared chord loss for the triple. Each row uses 12 software reloads. Intervals lo and hi describe the paired absolute loss difference across reloads. Training folds overlap. The t intervals describe variation on this bench.
 
 | IQ convention | History samples | Pair | Triple | Reduction | Triple wins |

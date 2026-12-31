@@ -70,6 +70,7 @@ def run():
     if a.mode in ['all','core','radio','main']:
         d=stage('main')
         cmd(d,'paired.py')
+        cmd(d,'baselines.py')
         cmd(d,'line_check.py')
         cmd(d,'interference.py','--out','.')
         for s in ['history_summary.csv','folds.csv','allocation_summary.csv','interference.csv']:compare(d/s,d/('ref_'+s))

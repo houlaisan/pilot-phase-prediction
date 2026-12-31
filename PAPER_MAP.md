@@ -25,7 +25,8 @@ Run from the package root with Python assertions enabled. Each row below assumes
 | S-III · rare losses | radio | influence65.csv ranks paired excess losses for all 192 windows, retaining the largest three. |
 | S-III · layout scan and new sample | discovery and prospective | discovery/rank.csv and off.csv, then prospective/inference.csv, reload_votes.csv, layout_hits.csv and risk_6_8_14.csv. Do not merge these samples. |
 | S-III · sample charges and batch sensitivity | bounds and charged | numerical/code/charges.csv and caps.csv, independent/event_deletions.csv, batches.csv in charged/charged.zip |
-| Table X and selection variation | channels and selection | returns/fade_bins.csv. The optional selection mode regenerates selection/pooled.csv and pool_delta.npz from 512 seeds and compares them with the supplied inputs. |
+| Table X and Supplement S-III-F · steady tones | main | main/budget_controls.csv (held_out rows), main/local_check.csv, main/ml_summary.csv and main/ml_folds.csv. See [comparison protocol](PILOT_COMPARISONS.md). |
+| Table XI and selection variation | channels and selection | returns/fade_bins.csv. The optional selection mode regenerates selection/pooled.csv and pool_delta.npz from 512 seeds and compares them with the supplied inputs. |
 | S-IV and S-V · finite comparisons and critical charge | design, bounds, deep | finite_pair/finite.csv and weight.csv, numerical/code/upper/causal.csv, independent/split_iv.csv and crossing_iv.csv. The optional deep run reconstructs the numerical/proofs/crit mesh before regenerating the 56-node check. |
 
 ## Reading the theory alongside the checks
@@ -33,7 +34,7 @@ Run from the package root with Python assertions enabled. Each row below assumes
 * Section IV compares preplanned counts at fixed charge. The short adaptive observation at its end applies only to the stated Gaussian tracking regime.
 * Section V, Theorem 2 gives the cold-start placement result with free reads. For the example with N = 8 and m = 4 the separation factor is one on odd k and zero on even k. At h = 4 only odd k change the target. At h = 1 the even shift k = 2 changes the prediction but remains invisible to the midpoint. The placement checks use this target-dependent constraint set.
 * Supplement S-V contains Theorem 3 on stopping, its exponent, the critical charge analysis and the finite checks. See numerical/proofs/crit/local_proof.md and the entries above. The proof of the first-order causal comparison in Theorem 1(3) stays in Appendix A. Former Appendices C and D are now B and C.
-* Section VI and S-III report the receiver studies. Table numbers are unchanged. Code paths such as checks/F5.pdf are historical names. Use the mapping above for the current display numbers.
+* Section VI and S-III report the receiver studies. Table X reports the steady-tone grid. The fading bins are Table XI. Code paths such as checks/F5.pdf are historical names. Use the mapping above for the current display numbers.
 
 ## Analysis order and limits
 
