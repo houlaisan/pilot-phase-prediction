@@ -1,9 +1,11 @@
 # Pilot placement for carrier phase prediction
 
-**Offline reproducibility package · v1.4.0**  
+**Offline reproducibility package · v1.4.1**
 When does an extra pilot improve a carrier phase prediction? This repository includes finite-budget certificates, simulation code and 344 conducted IQ records from two independently clocked AD9361 radios. It covers the numerical and measurement results for a study of ambiguity-aware pilot placement. The hardware experiments use a wired link.
 
-[Study map](PAPER_MAP.md) · [Results and limitations](EVIDENCE.md) · [Data dictionary](DATA.md) · [Versioned download](https://github.com/houlaisan/pilot-phase-prediction/releases/tag/v1.4.0)
+[Study map](PAPER_MAP.md) · [Results and limitations](EVIDENCE.md) · [Data dictionary](DATA.md) · [Versioned download](https://github.com/houlaisan/pilot-phase-prediction/releases/tag/v1.4.1)
+
+The number of pilots counts new observation windows. The slope-aided pair uses raw samples within a window. The archive fit includes an earlier phase observation. See [receiver definitions](EVIDENCE.md#receiver-information) before comparing the rows.
 
 The scripts run locally. No radios, vendor tools or credentials are required.
 
@@ -37,8 +39,8 @@ Replace MODE and OUTPUT in `python -B run.py MODE OUTPUT`. Paths below are relat
 |---|---|---|
 | certificate | Can four pilots beat every triple at the specified budget? | certificate/certificate.csv and console counts. See certificate/cell.csv for the separate figure receiver. |
 | charged | Can one charged design cover multiple prediction horizons? | charged/charged.zip, especially bounds.csv, odd.csv and batches.csv |
-| returns | Which cycle slips rotate the predicted phase? | returns/horizon.csv, returns/history.csv and returns/summary.csv |
-| main | Can an optimized pair catch a triple at equal retained sample count? | main/history_summary.csv and main/folds.csv |
+| returns | Which slips change the prediction, and what did each pair observe? | returns/horizon.csv, returns/receiver_info.csv, returns/history.csv and returns/summary.csv |
+| main | How does a pair selected on other reloads compare with a fixed triple at equal sample count? | main/history_summary.csv and main/folds.csv |
 | main | When does a fixed nonuniform split help? | main/allocation_summary.csv, main/allocation_windows.csv and main/line_check.csv |
 | discovery | Can a geometry score rank error, and where do off-peak estimates land? | discovery/rank.csv and discovery/off.csv |
 | prospective | Which branch predictor wins when the rules disagree? | prospective/inference.csv, reload_votes.csv and layout_hits.csv |
@@ -79,6 +81,6 @@ Leave Python assertions on. Use a dedicated local environment. If memory is limi
 
 Suggested attribution for materials in this release
 
-> Pilot Phase Prediction contributors (2026). *Pilot placement for carrier phase prediction*, v1.4.0. [Source](https://github.com/houlaisan/pilot-phase-prediction/tree/v1.4.0). Data and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> Pilot Phase Prediction contributors (2026). *Pilot placement for carrier phase prediction*, v1.4.1. [Source](https://github.com/houlaisan/pilot-phase-prediction/tree/v1.4.1). Data and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Acquisition notes preserve the original experiment names and may mention lab-only tools. Follow [PAPER_MAP.md](PAPER_MAP.md) for current paths. The default workflow uses Python. Optional C++ and Octave cross-checks are described separately.

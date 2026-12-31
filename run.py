@@ -57,7 +57,7 @@ def run():
                 assert arb(val).overlaps(arb(ref)),(col,val,ref)
     if a.mode in ['all','core','radio','returns']:
         d=stage('returns')
-        for s in ['analyze','horizon']:cmd(d,s+'.py')
+        for s in ['analyze','horizon','receiver_info']:cmd(d,s+'.py')
         for s in ['events.csv','horizon_events.csv']:compare(d/s,d/'ref'/s)
     if a.mode in ['all','core','charged']:
         stage('charged')

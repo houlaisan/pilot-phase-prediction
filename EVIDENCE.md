@@ -6,11 +6,23 @@ For the point-count comparison at total budget 1200 and charge fraction 1/16, th
 
 For the expansion comparison at 900, certificate/cell.py instead evaluates a cellwise angle receiver with 160-bit balls. Its bound is about 612.382 × 10⁻⁶, below the two-term value 613.078 × 10⁻⁶. The first receiver alone does not establish this sign. The supporting note cell.md retains references to related checks in the full simulation archive. The independent charged calculation at N=12 uses 180-bit balls. It checks the five specified even horizons, odd-target orbits and simulation comparisons. The charged checker tests six altered fields and compares 1,782 fields excluding timing. In standalone mode it reads the supplied event table. In all mode it reads the replayed table.
 
+## Receiver information
+
+A pilot count refers to fresh windows. Two windows can supply different information depending on what the receiver retains. The symbols in the point-observation model are single complex values. In the conducted replays, the receivers can also use samples within each window.
+
+In Table V, all rows use 32 fresh samples, four earlier samples for frequency estimation and a separate noisy 24-sample scoring window. The least-squares slope of unwrapped history phases is used to derotate the data. Each even-length window centered at index c spans [c−n/2, c+n/2). The history ends just before switch−60 on returns and origin−20 on stable tones.
+
+- Long pair and long pair + slope use 4 and 28 samples at 0 and 8 ms. The latter chooses the integer turn from the slope within the final window. It adds no observation time or samples.
+- Pair + archive uses 6 and 26 samples at 7 and 8 ms. It includes the historical phase as a third observation in the fit. Compare this row with the same 6+26 split without archived phase, not with the long pair. On the additional records, RMS errors in degrees change from 0.833 to 0.733 on stable tones and from 0.888 to 4.228 after retuning.
+- The triple uses 4, 6 and 22 samples at 0, 7 and 8 ms. No scored receiver uses the dense offline lift in Fig. 3(c).
+
+Run python -B run.py returns ../pair_replay from the package root with a fresh destination. Inspect returns/receiver_info.csv there. Group A denotes stable records and H denotes retuning. The audit recomputes the two matched comparisons directly from IQ. The 16-sample comparison below is a separate steady-tone experiment.
+
 ## Three separate radio questions
 
 **Horizon.** Four batches of 80 returns give 320 events. The 8 ms pair misses 134 turn counts. Of these, 125 affect a 4 ms prediction and zero affect an 8 ms prediction. A phase-invariant turn error can still coexist with other estimation errors. Retaining the slope gives 0.770° RMS for the long pair versus 0.807° for the triple on these returns. Keep the 30 earlier returns separate.
 
-**Observation history.** In main/history_summary.csv use att=65, budget=16. Positive reduction_pct means smaller mean squared chord loss for the triple. Each row uses 12 software reloads. Intervals lo and hi describe the paired absolute loss difference across reloads. Training folds overlap. The t intervals describe variation on this bench.
+**Observation history.** Both receivers use the same history only for frequency estimation. Neither adds the historical phase to its fit. The triple at (0, 7, 8) ms uses (2, 4, 10) samples. The pair ends at 8 ms. In each fold, 11 reloads select the gap (1–8 ms), the even sample split and whether the last window supplies a slope. The remaining reload is scored. The stated reduction applies to this receiver class. In main/history_summary.csv use att=65, budget=16. Positive reduction_pct means smaller mean squared chord loss for the triple. Each row uses 12 software reloads. Intervals lo and hi describe the paired absolute loss difference across reloads. Training folds overlap. The t intervals describe variation on this bench.
 
 | IQ convention | History samples | Pair | Triple | Reduction | Triple wins |
 |---|---:|---:|---:|---:|---:|

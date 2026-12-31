@@ -12,7 +12,7 @@ Run from the package root with Python assertions enabled. Each row below assumes
 | Fig. 3(a) · two-radio link | [Setup](TESTBED.md) | Diagram in the public replay. The local typeset figure includes board photos. |
 | Fig. 3(b) · one 2 ms slip | figure3 | figure3/trace.csv contains 480 samples. anchors.csv gives the two pilot phases, predicted and reference phases and the errors at 9 and 10 ms. |
 | Fig. 3(c) · 320 returns | figure3 | figure3/summary.csv, d=8, and all_events.csv. Offline unwrapping is a diagnostic. |
-| Table V · retuning | returns | returns/summary.csv, history.csv and horizon.csv. Radio mode retains the earlier eight-horizon diagnostic in returns/horizon.pdf and the held-out comparison in heldout.csv. |
+| Table V · retuning | returns | returns/summary.csv, history.csv and horizon.csv. The matched controls in returns/receiver_info.csv use 32 fresh samples per prediction and four earlier samples. Radio mode retains the earlier eight-horizon diagnostic in returns/horizon.pdf and the held-out comparison in heldout.csv. |
 | Fig. 4 · fixed receivers under fading and phase diffusion | channels | returns/F7.pdf, wireless.csv, switches.csv, noise.csv and mc_check.csv. |
 | Table VI · balanced record order | main | main/allocation_summary.csv, raw, primary, ascending att. Equal is baseline. Candidate is selected by the scheme field. The nonuniform and ladder columns use separate counts. |
 | Table VI and S-III · post hoc frequency branches | branches | centered_windows.csv, centered_summary.csv, centered_snr.csv and branch75_counts.csv. Also run in radio and all. |
