@@ -1,6 +1,6 @@
 # One crossing of the locally optimal first energy
 
-All bounds below refer to the Bayes risk of two fixed endpoint observations. Fix $N=2$, $h=1$, $Nc=0.95\pi$, $\alpha=0.3$, a uniform phase and the shrinking Gaussian slope prior in Supplement S-V, Theorem S1. Let $J(p;\rho)$ denote that risk at first energy $p$, second energy $q=0.4\rho-p$, with total budget $\rho$. Define $p_0=\rho/10$ and $H(\rho)=J_p(p_0;\rho)$.
+All bounds below refer to the Bayes risk of two fixed endpoint observations. Fix $N=2$, $h=1$, $Nc=0.95\pi$, $\alpha=0.3$, a uniform phase and the shrinking Gaussian slope prior in Supplement S-V, Theorem 3. Let $J(p;\rho)$ denote that risk at first energy $p$, second energy $q=0.4\rho-p$, with total budget $\rho$. Define $p_0=\rho/10$ and $H(\rho)=J_p(p_0;\rho)$.
 
 **Result.** For every real $5800\le\rho\le6100$, $H'(\rho)>1.6\cdot10^{-14}$. Throughout $|p-p_0|\le0.01$, $J_{pp}>1.4\cdot10^{-9}$ and the slopes at the left and right boundaries are strictly negative and positive, respectively. The unique minimum in that neighborhood passes from above $p_0$ to below it once. Its crossing budget lies strictly between 5927.6891 and 5927.6893. This result is local in split and limited to the stated interval in budget.
 

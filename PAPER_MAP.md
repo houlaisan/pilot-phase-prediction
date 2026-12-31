@@ -32,7 +32,7 @@ Run from the package root with Python assertions enabled. Each row below assumes
 
 * Section IV compares preplanned counts at fixed charge. The short adaptive observation at its end applies only to the stated Gaussian tracking regime.
 * Section V, Theorem 2 gives the cold-start placement result with free reads. For the example with N = 8 and m = 4 the separation factor is one on odd k and zero on even k. At h = 4 only odd k change the target. At h = 1 the even shift k = 2 changes the prediction but remains invisible to the midpoint. The placement checks use this target-dependent constraint set.
-* Supplement S-V contains Theorem S1 on stopping, its exponent, the critical charge analysis and the finite checks. See numerical/proofs/crit/local_proof.md and the entries above. The proof of the first-order causal comparison in Theorem 1(3) stays in Appendix A. Former Appendices C and D are now B and C.
+* Supplement S-V contains Theorem 3 on stopping, its exponent, the critical charge analysis and the finite checks. See numerical/proofs/crit/local_proof.md and the entries above. The proof of the first-order causal comparison in Theorem 1(3) stays in Appendix A. Former Appendices C and D are now B and C.
 * Section VI and S-III report the receiver studies. Table numbers are unchanged. Code paths such as checks/F5.pdf are historical names. Use the mapping above for the current display numbers.
 
 ## Analysis order and limits
